@@ -12,19 +12,13 @@ license = "GPL-3.0-only"
 
 # `cargo binstall guitar` support.
 # The CI `upload-r2` job (.github/workflows/ci.yml) uploads raw, unarchived
-# binaries to the Cloudflare R2 bucket `guitar` under `v<version>/`. Names are
-# irregular, so each supported target is mapped explicitly.
+# binaries to the Cloudflare R2 bucket `guitar` under `v<version>/`. Only
+# Linux x86_64 is prebuilt, so it is the only target mapped here.
 [package.metadata.binstall]
 pkg-fmt = "bin"
 
 [package.metadata.binstall.overrides.x86_64-unknown-linux-gnu]
 pkg-url = "https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/v{ version }/{ name }-linux"
-
-[package.metadata.binstall.overrides.aarch64-apple-darwin]
-pkg-url = "https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/v{ version }/{ name }-macos"
-
-[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
-pkg-url = "https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/v{ version }/{ name }.exe"
 
 # Each binary is signed in CI with minisign; binstall downloads `<binary>.sig`
 # from next to it and refuses to install if the signature doesn't verify.

@@ -116,16 +116,14 @@ Or install a prebuilt binary with [`cargo binstall`](https://github.com/cargo-bi
 cargo binstall --git https://github.com/rodolfovillaruz/guitar guitar
 ```
 
-This downloads the matching release binary for Linux (x86_64), macOS (Apple Silicon),
-or Windows (x86_64) from Cloudflare R2 instead of compiling from source.
+This downloads the release binary for Linux (x86_64) from Cloudflare R2 instead of
+compiling from source. On other platforms, build from source as described below.
 Every binary is signed with [minisign](https://jedisct1.github.io/minisign/), and
 `cargo binstall` verifies the signature before installing
 (look for `Verified signature for package 'guitar'` in its output).
 
-The latest binaries can also be downloaded directly:
-[Linux](https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/latest/guitar-linux) ·
-[macOS](https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/latest/guitar-macos) ·
-[Windows](https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/latest/guitar.exe)
+The latest binary can also be downloaded directly:
+[Linux](https://pub-843b96db8a78435baf0260e9fec2c546.r2.dev/latest/guitar-linux)
 
 ### Verifying a downloaded binary
 
@@ -139,7 +137,7 @@ minisign -V -P RWSpIHXfptOSn6wf9ye4hIkEhiAYX5LoeHK56U+x9V5rxYrDwByillUy \
   -m guitar-linux -x guitar-linux.sig
 ```
 
-Swap in `guitar-macos` or `guitar.exe` for the other platforms. A good binary prints
+A good binary prints
 `Signature and comment signature verified`; anything else means the file was
 modified or corrupted, so don't run it. The public key above is the same one
 in `[package.metadata.binstall.signing]` in `Cargo.toml`.
